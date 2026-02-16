@@ -1,1 +1,321 @@
 
+//задание 1
+type Hobby = 'спорт' | 'танцы' | 'игры' | 'музыка';
+
+let myHobby: Hobby;
+myHobby = 'спорт';       // Допустимое значение 1
+myHobby = 'музыка';      // Допустимое значение 2
+// myHobby = 'рисование'; // Недопустимое - раскомментируй для ошибки
+console.log('1. Hobby (последнее значение):', myHobby);
+
+
+// задание 2
+type Extra = 'математика' | 'физика' | 'химия' | 'биология';
+type Facultative = Hobby | Extra;
+
+let facultativeItem: Facultative;
+facultativeItem = 'танцы';        // Из Hobby
+console.log('2. Facultative (Hobby):', facultativeItem);
+facultativeItem = 'физика';        // Из Extra
+console.log('2. Facultative (Extra):', facultativeItem);
+
+
+// задание 3
+type Student = {
+    name: string;
+    age: number;
+    facultative: Facultative;
+};
+
+const student1: Student = {
+    name: 'Анна',
+    age: 18,
+    facultative: 'музыка'
+};
+
+const student2: Student = {
+    name: 'Борис',
+    age: 19,
+    facultative: 'математика'
+};
+
+console.log('3. Student type:', student1, student2);
+
+
+// задание 4
+interface StudentI {
+    name: string;
+    age: number;
+    facultative: Facultative;
+}
+
+const studentI1: StudentI = {
+    name: 'Вера',
+    age: 17,
+    facultative: 'спорт'
+};
+
+const studentI2: StudentI = {
+    name: 'Глеб',
+    age: 20,
+    facultative: 'химия'
+};
+
+console.log('4. StudentI interface:', studentI1, studentI2);
+// Сравнение:
+// - type удобнее для объединений (union types) и пересечений
+// - interface лучше для ООП (можно extends) и декларативного объединения
+// - для простых объектов разница не принципиальна
+
+
+// задание 5
+type Age = 16 | 17 | 18 | 19;
+
+type StudentWithAge = {
+    name: string;
+    age: Age;
+    facultative: Facultative;
+};
+
+const studentAgeValid: StudentWithAge = {
+    name: 'Дарья',
+    age: 18,
+    facultative: 'игры'
+};
+// const studentAgeInvalid: StudentWithAge = { 
+//     name: 'Егор', 
+//     age: 20,          // Ошибка: число 20 не подходит
+//     facultative: 'танцы' 
+// }; 
+console.log('5. Student with Age:', studentAgeValid);
+
+
+// задание 6
+type Group = "A" | "B" | "C";
+
+type StudentWithGroup = {
+    name: string;
+    age: Age;
+    facultative: Facultative;
+    group: Group;
+};
+
+const studentWithGroup: StudentWithGroup = {
+    name: 'Елена',
+    age: 17,
+    facultative: 'биология',
+    group: 'B'
+};
+console.log('6. Student with Group:', studentWithGroup);
+
+
+// задание 7
+class StudentClass {
+    constructor(
+        public name: string,
+        public age: Age,
+        public facultative: Facultative
+    ) {}
+}
+
+const studentClass1 = new StudentClass('Женя', 16, 'спорт');
+const studentClass2 = new StudentClass('Зоя', 19, 'физика');
+console.log('7. StudentClass:', studentClass1, studentClass2);
+
+
+// задание 8
+class StudentClassWithInfo {
+    constructor(
+        public name: string,
+        public age: Age,
+        public facultative: Facultative
+    ) {}
+
+    info(): string {
+        return `${this.name}, ${this.age}, ${this.facultative}`;
+    }
+}
+
+const studentInfo1 = new StudentClassWithInfo('Иван', 17, 'математика');
+const studentInfo2 = new StudentClassWithInfo('Кира', 18, 'танцы');
+console.log('8. Info:', studentInfo1.info());
+console.log('8. Info:', studentInfo2.info());
+
+
+// задание 9
+class School {
+    students: StudentClassWithInfo[] = [];
+
+    addStudent(student: StudentClassWithInfo): void {
+        this.students.push(student);
+    }
+}
+
+const school = new School();
+school.addStudent(new StudentClassWithInfo('Леонид', 16, 'музыка'));
+school.addStudent(new StudentClassWithInfo('Мария', 17, 'химия'));
+school.addStudent(new StudentClassWithInfo('Николай', 19, 'спорт'));
+console.log('9. School students:', school.students.map(s => s.name));
+
+
+// задание 10
+class SchoolWithList {
+    students: StudentClassWithInfo[] = [];
+
+    addStudent(student: StudentClassWithInfo): void {
+        this.students.push(student);
+    }
+
+    listNames(): string[] {
+        return this.students.map(student => student.name);
+    }
+}
+
+const schoolList = new SchoolWithList();
+schoolList.addStudent(new StudentClassWithInfo('Ольга', 16, 'биология'));
+schoolList.addStudent(new StudentClassWithInfo('Павел', 18, 'физика'));
+
+const names = schoolList.listNames();
+console.log('10. listNames():', names);
+console.log('10. Тип string[]:', Array.isArray(names) && typeof names[0] === 'string');
+
+
+// задание 11
+class SchoolWithCount {
+    students: StudentClassWithInfo[] = [];
+
+    addStudent(student: StudentClassWithInfo): void {
+        this.students.push(student);
+    }
+
+    countByFacultative(f: Facultative): number {
+        return this.students.filter(student => student.facultative === f).length;
+    }
+}
+
+const schoolCount = new SchoolWithCount();
+schoolCount.addStudent(new StudentClassWithInfo('Роман', 17, 'спорт'));
+schoolCount.addStudent(new StudentClassWithInfo('Светлана', 18, 'спорт'));
+schoolCount.addStudent(new StudentClassWithInfo('Татьяна', 19, 'музыка'));
+
+console.log('11. countByFacultative("спорт"):', schoolCount.countByFacultative('спорт')); // 2
+
+
+// задание 12
+class SchoolWithFind {
+    students: StudentClassWithInfo[] = [];
+
+    addStudent(student: StudentClassWithInfo): void {
+        this.students.push(student);
+    }
+
+    findByName(name: string): StudentClassWithInfo | null {
+        const found = this.students.find(s => s.name === name);
+        return found || null;
+    }
+}
+
+const schoolFind = new SchoolWithFind();
+schoolFind.addStudent(new StudentClassWithInfo('Ульяна', 17, 'танцы'));
+schoolFind.addStudent(new StudentClassWithInfo('Фёдор', 18, 'игры'));
+
+console.log('12. Найден:', schoolFind.findByName('Ульяна')?.info());
+console.log('12. Не найден:', schoolFind.findByName('Неизвестный')); // null
+
+
+// задание 13,14
+class SchoolWithRemove {
+    students: StudentClassWithInfo[] = [];
+
+    addStudent(student: StudentClassWithInfo): void {
+        this.students.push(student);
+    }
+
+    removeByName(name: string): boolean {
+        const index = this.students.findIndex(s => s.name === name);
+        if (index !== -1) {
+            this.students.splice(index, 1);
+            return true;
+        }
+        return false;
+    }
+}
+
+type SchoolEvent = 
+    | { type: 'add'; student: StudentClassWithInfo }
+    | { type: 'remove'; name: string };
+
+function handleEvent(school: SchoolWithRemove, event: SchoolEvent): void {
+    if (event.type === 'add') {
+        school.addStudent(event.student);
+        console.log(`13. Добавлен: ${event.student.name}`);
+    } else {
+        const removed = school.removeByName(event.name);
+        console.log(`13. ${removed ? 'Удалён: ' + event.name : 'Не найден: ' + event.name}`);
+    }
+}
+
+// Тестирование
+const schoolEvents = new SchoolWithRemove();
+schoolEvents.addStudent(new StudentClassWithInfo('Харитон', 16, 'музыка'));
+schoolEvents.addStudent(new StudentClassWithInfo('Цветана', 17, 'физика'));
+
+console.log('14. До:', schoolEvents.students.map(s => s.name));
+
+handleEvent(schoolEvents, { type: 'add', student: new StudentClassWithInfo('Чулпан', 18, 'биология') });
+handleEvent(schoolEvents, { type: 'remove', name: 'Харитон' });
+handleEvent(schoolEvents, { type: 'remove', name: 'Неизвестный' });
+
+console.log('14. После:', schoolEvents.students.map(s => s.name));
+
+// Проверка removeByName отдельно
+const testRemove = schoolEvents.removeByName('Чулпан');
+console.log('14. removeByName вернул:', testRemove); // true
+console.log('14. После удаления Чулпан:', schoolEvents.students.map(s => s.name));
+
+
+// задание 15
+type Level = 1 | 2 | 3 | 4;
+
+type StudentWithLevel = {
+    name: string;
+    age: Age;
+    facultative: Facultative;
+    level: Level;
+};
+
+function nextLevel(level: Level): Level {
+    if (level === 4) return 4;
+    return (level + 1) as Level;
+}
+
+const studentLevel1: StudentWithLevel = {
+    name: 'Эльдар',
+    age: 18,
+    facultative: 'спорт',
+    level: 2
+};
+
+const studentLevel2: StudentWithLevel = {
+    name: 'Юлия',
+    age: 17,
+    facultative: 'математика',
+    level: 4
+};
+
+console.log('15. Уровень Эльдара:', studentLevel1.level);
+console.log('15. Следующий:', nextLevel(studentLevel1.level)); // 3
+
+console.log('15. Уровень Юлии:', studentLevel2.level);
+console.log('15. Следующий:', nextLevel(studentLevel2.level)); // 4
+
+// Проверка типизации
+const l1: Level = nextLevel(1); // OK
+const l2: Level = nextLevel(4); // OK
+console.log('15. nextLevel(1):', l1);
+console.log('15. nextLevel(4):', l2);
+// const l3: Level = nextLevel(5); // Ошибка!
+
+
+// ==================== ВЫВОД ВСЕХ РЕЗУЛЬТАТОВ ====================
+console.log('\n=== Все задания выполнены ===');
